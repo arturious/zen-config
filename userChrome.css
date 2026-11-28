@@ -1407,12 +1407,6 @@ findbar .findbar-closebutton {
   display: none !important;
 }
 
-/* Loading pill inside the page container (also off via
-   zen.view.enable-loading-indicator in user.js). */
-#zen-loading-progress-bar {
-  display: none !important;
-}
-
 /* Page container and its wrappers: no rounded clip, mask or shadow at
    rest. Zen's own rules (overflow: clip + corner-shape radius on
    .browserSidebarContainer, clip-path on older builds) are what broke
