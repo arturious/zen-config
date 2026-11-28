@@ -27,6 +27,18 @@ tooltip {
   display: none !important;
 }
 
+/* Bookmark-keyword hint in the urlbar (e.g. type "m" → Visit Gmail).
+   Firefox builds this as a heuristic result (UrlbarProviderBookmarkKeywords:
+   type KEYWORD, source BOOKMARKS). UrlbarView therefore sets
+   type="bookmark", not type="keyword". The row is missing unless
+   browser.urlbar.experimental.hideHeuristic is false (see user.js): that
+   pref removes the heuristic from the DOM, so CSS cannot unhide it.
+   type="keyword" is a fallback if the type attribute ever changes. */
+#urlbar-results .urlbarView-row[type="bookmark"],
+#urlbar-results .urlbarView-row[type="keyword"] {
+  display: flex !important;
+}
+
 #urlbar[zen-newtab="true"] {
   #identity-icon {
     list-style-image: url("chrome://browser/skin/zen-icons/new-tab-image.svg") !important;
@@ -113,7 +125,7 @@ tooltip {
    If the text ends up off-center in some state, adjust these numbers. */
 #urlbar[open][zen-floating-urlbar="true"] {
   /* Raise Zen's calculated position by 100px, keeping the panel on screen. */
-  top: max(48px, calc(var(--zen-urlbar-top) - 100px)) !important;
+  top: max(24px, calc(var(--zen-urlbar-top) - 200px)) !important;
   --zen-urlbar-gap: 12px;
   /* Bar edge -> first icon: same as the results' favicons below it, so the
      icon sits in their column. Both sides, to keep the text centered. */
@@ -807,11 +819,16 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
   order: -1 !important;
 }
 
-/* URL bar results: Zen caps the list at 244px (5 rows of 49px - the top
-   "Search with..." row + 4 suggestions; the rest scroll, scrollbar hidden).
-   7 rows = the top row + 6 suggestions. */
+/* URL bar results: Zen caps the list at 244px (5 rows). A 7-row cap still
+   scrolled past the 7th item. That scroll is animated: Zen's UrlbarView
+   patch (shipped omni.ja) calls
+     element.scrollIntoView({ behavior: "smooth", block: "nearest" })
+   on each arrow-key move. CSS scroll-behavior:auto cannot override a JS
+   behavior:"smooth" (only general.smoothScroll or .other can). With
+   maxRichResults=12, drop the cap so every row is already visible;
+   block:"nearest" is then a no-op and the last-to-first wrap is instant. */
 #urlbar-results {
-  max-height: calc(7 * 49px) !important;
+  max-height: none !important;
 }
 
 /* No clip mask on the page area (confirmed fix for heat). Zen clips the page to its rounded
@@ -1411,3 +1428,10 @@ findbar .findbar-closebutton {
   box-shadow: none !important;
   will-change: auto !important;
 }
+
+/* URLBAR: no CSS/transition animation on the results list.
+   This does not stop Zen's JS scrollIntoView({behavior:"smooth"}) —
+   that is handled by showing all rows (max-height:none above) and
+   general.smoothScroll.other=false in user.js. */
+.urlbarView, .urlbarView-body-inner, .urlbarView-results, .urlbarView-row { scroll-behavior: auto !important; transition: none !important; }
+#urlbar .urlbarView *, #urlbar .urlbarView { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
