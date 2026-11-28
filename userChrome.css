@@ -1429,3 +1429,12 @@ findbar .findbar-closebutton {
    general.smoothScroll.other=false in user.js. */
 .urlbarView, .urlbarView-body-inner, .urlbarView-results, .urlbarView-row { scroll-behavior: auto !important; transition: none !important; }
 #urlbar .urlbarView *, #urlbar .urlbarView { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* Loading pill: show on every load, not only after 3 s (Zen keeps it at scale(0) until long-load) */
+#zen-loading-progress-bar {
+  transform: translate(-50%, 0) scale(1) !important;
+  position: absolute !important; /* fixed put it at the window top, under the toolbar */
+  top: 6px !important;
+  z-index: 1000 !important;
+}
+.browserSidebarContainer { position: relative; }
