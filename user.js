@@ -171,7 +171,8 @@ user_pref("gfx.webrender.compositor.force-enabled", false); // Firefox default
 // ProMotion back to 120 Hz like Firefox (0 = display rate; overrides the 60
 // left in prefs.js from about:config). Idle pages draw no frames, so 120 Hz
 // costs extra only while scrolling/animating. Set 60 to save battery.
-user_pref("gfx.display.max-frame-rate", 0);
+user_pref("widget.macos.sidebar-blend-mode.behind-window", false); // no blending with what is behind the window
+user_pref("widget.macos.titlebar-blend-mode.behind-window", false);
 
 /** SMOOTH SCROLL **/
 // Betterfox Instant Scrolling is the option recommended for 60 Hz:

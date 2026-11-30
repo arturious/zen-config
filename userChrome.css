@@ -693,47 +693,6 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
   stroke: none !important;
 }
 
-/* Sidebar over fullscreen video, revealed by hovering the left edge.
-   Firefox collapses the toolbox (= Zen's sidebar) in DOM fullscreen, and
-   Zen switches its whole compact mode off there (`:not([inDOMFullscreen])`),
-   so its own hover logic doesn't run. Instead a pure-CSS reveal: the sidebar
-   floats over the video, pushed fully off-screen, with an invisible 6px
-   hover strip at the left edge that slides it in. Picking another tab there
-   leaves fullscreen, and with PiP-on-tab-switch the video goes to PiP.
-   Compact mode only - without it the sidebar is meant to stay visible. */
-:root[inDOMFullscreen][zen-compact-mode="true"] #navigator-toolbox {
-  visibility: visible !important;
-  position: fixed !important;
-  top: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  z-index: 2147483647 !important;
-  width: var(--zen-sidebar-width, 260px) !important;
-  max-width: none !important;
-  /* Fully off-screen; the ::after below is the hover strip. No transition
-     and no opacity: any animated layer over the video (rendered in another
-     process) made fullscreen playback lag/stall. */
-  translate: -100% 0 !important;
-  overflow: visible !important;
-  background: rgb(20, 20, 20) !important;
-  border-radius: 12px 12px 12px 12px !important;
-}
-:root[inDOMFullscreen][zen-compact-mode="true"]
-  #navigator-toolbox:is(:hover, :focus-within, [zen-has-hover]) {
-  translate: 0 0 !important;
-}
-/* Invisible 6px hover strip sticking out of the off-screen sidebar onto the
-   screen edge: draws nothing, but hovering it counts as hovering the
-   sidebar, which slides it in. */
-:root[inDOMFullscreen][zen-compact-mode="true"] #navigator-toolbox::after {
-  content: "" !important;
-  position: absolute !important;
-  top: 0 !important;
-  bottom: 0 !important;
-  right: -6px !important;
-  width: 6px !important;
-  background: transparent !important;
-}
 
 /* Top toolbar ("Multiple toolbars" layout): the address bar is only as wide
    as the URL it shows and sits in the middle of the toolbar. The input sizes
@@ -1430,7 +1389,8 @@ findbar .findbar-closebutton {
 .urlbarView, .urlbarView-body-inner, .urlbarView-results, .urlbarView-row { scroll-behavior: auto !important; transition: none !important; }
 #urlbar .urlbarView *, #urlbar .urlbarView { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 
-/* Loading pill: show on every load, not only after 3 s (Zen keeps it at scale(0) until long-load) */
+/* Loading pill: show on every load, not only after 3 s (Zen keeps it at scale(0) until long-load).
+ */
 #zen-loading-progress-bar {
   transform: translate(-50%, 0) scale(1) !important;
   position: absolute !important; /* fixed put it at the window top, under the toolbar */
