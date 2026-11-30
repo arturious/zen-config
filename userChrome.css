@@ -235,6 +235,105 @@ tooltip {
   font-size: 14px !important;
 }
 
+/* Little Zen: the same floating search as the main window (rules above
+   apply there too), with fixes where Zen's zen-little-window.css differs.
+   In the search-only Little Zen window the window IS the bar: Zen sizes the
+   window to #urlbar and sets --zen-urlbar-top to ~0, so the main window's
+   "top: max(24px, ...)" pushed the bar down and left a gap above the
+   results. The window's own position (screen center) and width (680px) are
+   set by Zen's JS, not CSS. */
+:root[zen-little-window-urlbar-only] #urlbar[open][zen-floating-urlbar="true"] {
+  top: 0 !important;
+  --urlbar-container-height: 62px !important; /* main window's height, Zen uses 66px here */
+}
+/* The window has native rounded corners and border: no second outline or
+   radius inside it, or the window background shows at the corners. */
+:root[zen-little-window-urlbar-only] #urlbar[open][zen-floating-urlbar="true"],
+:root[zen-little-window-urlbar-only] #urlbar[open][zen-floating-urlbar="true"] .urlbar-background {
+  border-radius: 0 !important;
+  outline: none !important;
+}
+/* Zen pins the closed Little Zen input absolutely with 20% side insets
+   (centered address); while the search is open it must be a normal flex
+   child, like in the main window. */
+:root[zen-little-window] #urlbar[open][zen-floating-urlbar="true"] .urlbar-input-box {
+  position: relative !important;
+}
+:root[zen-little-window] #urlbar[open][zen-floating-urlbar="true"] .urlbar-input {
+  position: static !important;
+  inset: auto !important;
+  translate: none !important;
+}
+/* No close X and no space chip inside the open search (the main window has
+   neither); Escape or clicking away closes it, as before. */
+:root[zen-little-window] #urlbar[open] #zen-little-window-urlbar-close,
+:root[zen-little-window] #urlbar[open] #zen-little-window-container {
+  display: none !important;
+}
+
+/* Little Zen window with a page: the address bar is only as wide as its
+   URL, like the main window's "Multiple toolbars" block below (which
+   excludes Little Zen - it centers absolutely on the whole strip and would
+   run under the "Open in" button). Here #urlbar-container keeps Zen's
+   flex: 1 between the back button and "Open in", so nothing overlaps, and
+   #urlbar sits centered inside it. Zen's zen-little-window.css pins the
+   closed input absolutely (inset: 0, padding-inline: 20%) so the text is
+   centered on the full width - undone here so the input sizes to its text
+   (field-sizing). Zen's translate on the input (lifts the text while the
+   loading pill shows) is left alone. Only the closed bar: the open
+   floating search and the search-only window are not touched. */
+:root[zen-little-window]:not([zen-little-window-urlbar-only]) #urlbar-container {
+  justify-content: center !important;
+}
+:root[zen-little-window]:not([zen-little-window-urlbar-only])
+  #urlbar:not([breakout-extend]):not([open]) {
+  flex: none !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+
+  & .urlbar-input-box {
+    position: relative !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  & .urlbar-input {
+    position: static !important;
+    inset: auto !important;
+    padding-inline: 0 !important;
+    flex: 0 1 auto !important;
+    mask-image: none !important;
+    field-sizing: content !important;
+    min-width: 4ch !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Little Zen with a page: the empty top bar around the (now content-sized)
+   address drags the window. Zen only sets drag on #urlbar in the search-only
+   window; here the strip had none. -moz-window-dragging is inherited, so the
+   bar and the buttons are set back to no-drag (the "Open in" button already
+   is, in zen-little-window.css). */
+:root[zen-little-window]:not([zen-little-window-urlbar-only]) {
+  :is(#zen-appcontent-navbar-container, #nav-bar, #nav-bar-customization-target, #urlbar-container) {
+    -moz-window-dragging: drag !important;
+  }
+  :is(#urlbar, #nav-bar toolbarbutton, #nav-bar toolbaritem:not(#urlbar-container), #zen-little-window-open-in-space) {
+    -moz-window-dragging: no-drag !important;
+  }
+}
+
+/* Little Zen loading pill: Zen puts it inside the address bar
+   (ZenProgressBar.sys.mjs: #urlbar .urlbar-input-box), under the URL
+   (zen-little-window.css: bottom, 4px tall) and lifts the text while it
+   shows. The forced "top: 6px" rule at the end of this file put it over the
+   text instead - keep Zen's spot under the URL; it still shows on every
+   load like in the main window. */
+:root[zen-little-window] #urlbar #zen-loading-progress-bar {
+  top: auto !important;
+  bottom: var(--zen-space-2) !important;
+}
+
 /* Zoom: the zoom button stays hidden in the address bar, and when the zoom
    changes it pops up for a moment as a black pill at the toasts' spot (top
    right), like Zen's "Zoom: 110%" toast in the single-toolbar layout - Zen
@@ -704,10 +803,10 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
    "..." menu), not on #nav-bar, which starts after the window buttons and
    would put it off-center. Scoped to the resting bar: the open one is Zen's
    floating popover and keeps its own size. */
-:root:not([zen-single-toolbar="true"]) #zen-appcontent-navbar-container {
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #zen-appcontent-navbar-container {
   position: relative !important;
 }
-:root:not([zen-single-toolbar="true"]) #urlbar-container {
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar-container {
   container-type: normal !important;
   position: absolute !important;
   /* Centered with auto margins, not left: 50% + translate: Firefox checks
@@ -732,13 +831,13 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
 /* With the bar out of flow nothing fills the middle any more, so the items
    that came after it (pinned extensions etc.) would slide left next to the
    back/forward buttons - push them back to the right edge. */
-:root:not([zen-single-toolbar="true"]) #urlbar-container ~ :not([hidden]) {
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar-container ~ :not([hidden]) {
   margin-inline-start: auto !important;
 }
-:root:not([zen-single-toolbar="true"]) #urlbar-container ~ :not([hidden]) ~ * {
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar-container ~ :not([hidden]) ~ * {
   margin-inline-start: 0 !important;
 }
-:root:not([zen-single-toolbar="true"])
+:root:not([zen-single-toolbar="true"], [zen-little-window])
   #urlbar:not([breakout-extend]):not([open]) {
   flex: none !important;
   max-width: 100% !important;
@@ -1389,12 +1488,68 @@ findbar .findbar-closebutton {
 .urlbarView, .urlbarView-body-inner, .urlbarView-results, .urlbarView-row { scroll-behavior: auto !important; transition: none !important; }
 #urlbar .urlbarView *, #urlbar .urlbarView { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 
-/* Loading pill: show on every load, not only after 3 s (Zen keeps it at scale(0) until long-load).
- */
-#zen-loading-progress-bar {
+/* Loading pill: show on every load, not only after 3 s (Zen keeps it at
+   scale(0) until long-load).
+   Little Zen: unchanged (Zen puts the pill inside the address bar there;
+   placed under the URL by the Little Zen rule further up). */
+:root[zen-little-window] #zen-loading-progress-bar {
   transform: translate(-50%, 0) scale(1) !important;
-  position: absolute !important; /* fixed put it at the window top, under the toolbar */
+  position: absolute !important;
   top: 6px !important;
   z-index: 1000 !important;
 }
-.browserSidebarContainer { position: relative; }
+/* Main window: like Little Zen - the pill sits centered just under the URL
+   text in the top bar and the text lifts a little while the page loads.
+   Zen inserts the pill into the page panel (ZenProgressBar.sys.mjs:
+   linkedPanel), so it is placed with CSS anchor positioning on the URL
+   box (field-sized, centered by the "Multiple toolbars" block). Same
+   geometry as zen-little-window.css: 4px tall, bottom 2px above the box's
+   bottom edge. No transform override: Zen's pulse/settle keyframes carry
+   translate(-50%, -50%) and keep pulsing. The pill exists only while the
+   selected tab loads (removed after its fade-out). */
+:root:not([zen-little-window]) #urlbar .urlbar-input-box {
+  anchor-name: --userchrome-urlbar-text;
+}
+:root:not([zen-little-window]) #zen-loading-progress-bar {
+  position: fixed !important;
+  position-anchor: --userchrome-urlbar-text;
+  /* fallbacks (no anchor): top-center of the window, under a 42px strip */
+  top: calc(anchor(bottom, 42px) - var(--zen-space-2) - var(--zen-size-4)) !important;
+  left: anchor(center, 50%) !important;
+  height: var(--zen-size-4) !important;
+  z-index: 1000 !important;
+}
+/* The page area (#zen-tabbox-wrapper, z-index 0) is a stacking context
+   below the toolbar (#zen-appcontent-navbar-wrapper, z-index 1), so the pill
+   (inside the page area) would be painted under the toolbar. Lift the page
+   area above it only while a page loads and the search is closed. */
+:root:not([zen-little-window]):has(#tabbrowser-tabpanels #zen-loading-progress-bar):not(:has(#urlbar[open]))
+  #zen-tabbox-wrapper {
+  z-index: 2 !important;
+}
+/* No pill while the floating search is open. */
+:root:not([zen-little-window]):has(#urlbar[open]) #zen-loading-progress-bar {
+  visibility: hidden !important;
+}
+/* URL text lifts while loading (zen-little-window.css: translate 0
+   -var(--zen-space-3), 0.2s). */
+:root:not([zen-little-window]) #urlbar:not([breakout-extend]):not([open]) .urlbar-input {
+  transition: translate 0.2s ease-in-out !important;
+}
+:root:not([zen-little-window]):has(#tabbrowser-tabpanels #zen-loading-progress-bar)
+  #urlbar:not([breakout-extend]):not([open]) .urlbar-input {
+  translate: 0 calc(-1 * var(--zen-space-3)) !important;
+}
+
+/* Little Zen: only the first (Visit / heuristic) row, no other suggestions.
+   #urlbar in every selector: the "bookmarks first" rule near the top
+   (#urlbar-results .urlbarView-row[type="bookmark"] { display: flex !important })
+   has an ID, so without one here it won and bookmark rows (and their
+   "Bookmarks" group label) still showed. */
+:root[zen-little-window] #urlbar .urlbarView-row:not(:first-child),
+:root[zen-little-window] #urlbar .urlbarView-row:not([selected]), /* before the Visit row is selected nothing shows */
+:root[zen-little-window] #urlbar .urlbarView-row::before, /* "Bookmarks" group label (row[label]::before) */
+:root[zen-little-window] #urlbar .urlbarView-group-aria-label,
+:root[zen-little-window] #urlbar .urlbarView-row-inner + .urlbarView-row-buttons,
+:root[zen-little-window] #urlbar .urlbarView-results ~ *,
+:root[zen-little-window] #urlbar .urlbarView .search-one-offs { display: none !important; }
