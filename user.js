@@ -216,3 +216,7 @@ user_pref("places.frecency.bookmarkVisitBonus", 500);
 user_pref("places.frecency.unvisitedBookmarkBonus", 500);
 
 user_pref("browser.urlbar.maxRichResults", 12);
+
+// SIDEBAR: no dimmed icons for unloaded tabs
+user_pref("browser.tabs.fadeOutExplicitlyUnloadedTabs", false);
+user_pref("browser.tabs.fadeOutUnloadedTabs", false);
