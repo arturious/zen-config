@@ -1553,3 +1553,35 @@ findbar .findbar-closebutton {
 :root[zen-little-window] #urlbar .urlbarView-row-inner + .urlbarView-row-buttons,
 :root[zen-little-window] #urlbar .urlbarView-results ~ *,
 :root[zen-little-window] #urlbar .urlbarView .search-one-offs { display: none !important; }
+
+/* LITTLE ZEN: "Open in" button: black fill, lighter border, Default-like weight */
+:root[zen-little-window] #zen-little-window-open-in-space {
+  background: #000 !important;
+  border-color: color-mix(in srgb, currentColor 20%, transparent) !important;
+  font-weight: var(--zen-font-weight-medium) !important;
+
+  > :last-child { border-inline-start-color: color-mix(in srgb, currentColor 20%, transparent) !important; }
+  #zen-little-window-open-label > b { font-weight: inherit !important; }
+  #zen-little-window-open-label { font-size: calc(1em + 1px) !important; }
+  #zen-little-window-open-label,
+  #zen-little-window-open-label > b { color: light-dark(rgba(0,0,0,.55), rgba(255,255,255,.55)) !important; }
+  #zen-little-window-open-button:hover,
+  #zen-little-window-spaces-button:hover,
+  #zen-little-window-spaces-button[open] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent) !important;
+    border-radius: var(--zen-border-radius-10) !important;
+  }
+  #zen-little-window-open-button:hover { border-start-end-radius: 0 !important; border-end-end-radius: 0 !important; }
+  #zen-little-window-spaces-button:is(:hover, [open]) { border-start-start-radius: 0 !important; border-end-start-radius: 0 !important; border-inline-start-color: transparent !important; }
+  #zen-little-window-open-shortcut {
+    font-size: calc(1em + 1px) !important;
+    font-weight: inherit !important;
+    color: light-dark(rgba(0,0,0,.55), rgba(255,255,255,.55)) !important;
+    opacity: 1 !important;
+    background: color-mix(in srgb, var(--zen-little-window-container-background) 90%, currentColor) !important;
+  }
+  #zen-little-window-spaces-button {
+    fill: var(--zen-little-window-container-color, currentColor) !important;
+    > .toolbarbutton-icon { opacity: 1 !important; }
+  }
+}
