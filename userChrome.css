@@ -745,54 +745,6 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
   opacity: 1 !important;
 }
 
-/* Swipe back/forward indicator as a glass circle (60px) that slides in
-   whole from behind the screen edge. Firefox's icon is a 25x49 SVG
-   half-circle with its flat side on the edge (Next is the same one mirrored
-   with scaleX(-1), so these rules fit both). Its own fills go transparent and
-   the <svg> box itself becomes the glass circle, 6px off the edge. How far
-   it slides comes from browser.swipe.navigation-icon-start/end-position in
-   user.js (-66 = 60 + 6, fully hidden -> 0, fully in view).
-   .will-navigate is set once the swipe is far enough to trigger. */
-#historySwipeAnimationPreviousArrow > svg,
-#historySwipeAnimationNextArrow > svg {
-  width: 60px !important;
-  height: 60px !important;
-  margin: auto 0 auto 6px !important;
-  border-radius: 50% !important;
-  /* dark tint: a light one vanishes on white pages */
-  /* no backdrop-filter - it may dim the whole page (see the toast rule) */
-  background: rgba(20, 20, 20, 0.7) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.2),
-    0 6px 18px rgba(0, 0, 0, 0.35) !important;
-  transition: background 0.2s ease !important;
-}
-/* The 25x49 viewBox is scaled to the 60px height and centered, which leaves
-   the arrow (drawn for the half-circle) left of the circle's middle and
-   small: move it to the center and enlarge it. Units are viewBox units. */
-#historySwipeAnimationPreviousArrow .swipe-nav-icon-arrow,
-#historySwipeAnimationNextArrow .swipe-nav-icon-arrow {
-  transform-box: fill-box !important;
-  transform-origin: center !important;
-  transform: translate(4px, 0) scale(1.4) !important;
-}
-#historySwipeAnimationPreviousArrow > svg.will-navigate,
-#historySwipeAnimationNextArrow > svg.will-navigate {
-  background: rgba(20, 20, 20, 0.9) !important;
-}
-.swipe-nav-icon-circle,
-.swipe-nav-icon-circle-outline {
-  fill: transparent !important;
-  stroke: none !important;
-}
-.swipe-nav-icon-arrow,
-.will-navigate > .swipe-nav-icon-arrow {
-  fill: #ffffff !important;
-  stroke: none !important;
-}
-
-
 /* Top toolbar ("Multiple toolbars" layout): the address bar is only as wide
    as the URL it shows and sits in the middle of the toolbar. The input sizes
    to its text with field-sizing (Gecko 152+), everything around it shrinks
@@ -1105,6 +1057,17 @@ toolbar .webextension-browser-action .toolbarbutton-badge {
 #navigator-toolbox,
 #zen-appcontent-navbar-container {
   background: #000 !important;
+}
+/* Compact mode tucks #navigator-toolbox off-screen but leaves a 6px hover
+   edge over the page: zen-no-padding sets --zen-compact-float to 10px, then
+   left is -5px and translate is -(100% - 11px) (zen-compact-mode.css). The
+   rule above would paint that edge black and clip the stock left swipe-back
+   arrow (the right arrow has no such overlay). While the sidebar is hidden,
+   keep the toolbox transparent — Zen's own background is already transparent.
+   The black fill still applies when the sidebar is shown. */
+:root[zen-compact-mode="true"]:not([customizing]):not([zen-renaming-tab="true"])
+  #navigator-toolbox:not([animate="true"]):not([zen-has-hover], [zen-user-show], [zen-has-empty-tab], [flash-popup], [has-popup-menu], [movingtab], [zen-compact-mode-active]) {
+  background: transparent !important;
 }
 
 /* Zen 1.24.1b: sidebar theme paint is #zen-browser-background::after
