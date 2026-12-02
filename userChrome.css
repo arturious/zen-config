@@ -815,15 +815,10 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
   }
 }
 
-/* Tab context menu: Auto Tab Discard's "Discard Tab" first, above "New Tab
-   Below". Extension menu items get ids prefixed with the extension's widget
-   id ({c2c003ee-...} -> _c2c003ee-..._), and the menu lays its items out as
-   a flex column, so order moves it without touching the DOM. */
-#tabContextMenu
-  > menuitem[id^="_c2c003ee-bd69-42a2-b0e9-6f34222cb046_-menuitem-"] {
-  order: -1 !important;
-}
-/* Page context menu: TWP's "Translate to Russian" first, above "Back". */
+/* Page context menu: TWP's "Translate to Russian" first, above "Back".
+   Extension menu items get ids prefixed with the extension's widget id
+   ({036a55b4-...} -> _036a55b4-..._), and the menu lays its items out as a
+   flex column, so order moves it without touching the DOM. */
 #contentAreaContextMenu
   > menuitem[id^="_036a55b4-5e72-4d05-a06c-cba2dfcc134a_-menuitem-"] {
   order: -1 !important;
