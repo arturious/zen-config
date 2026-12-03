@@ -1429,11 +1429,9 @@ findbar .findbar-closebutton {
   top: calc(anchor(bottom, 42px) - var(--zen-space-2) - var(--zen-size-4)) !important;
   left: anchor(center, 50%) !important;
   height: var(--zen-size-4) !important;
-  /* As wide as the URL text, so on short URLs (kick.com) it doesn't run
-     under the icons on both sides; capped at Zen's own width. */
-  width: anchor-size(width) !important;
-  max-width: 220px !important;
-  min-width: 40px !important;
+  /* Always small (fixed 40px), so it never runs under the icons beside
+     short URLs (kick.com). */
+  width: 50px !important;
   z-index: 1000 !important;
 }
 /* The page area (#zen-tabbox-wrapper, z-index 0) is a stacking context
@@ -1455,7 +1453,8 @@ findbar .findbar-closebutton {
 }
 :root:not([zen-little-window]):has(#tabbrowser-tabpanels #zen-loading-progress-bar)
   #urlbar:not([breakout-extend]):not([open]) .urlbar-input {
-  translate: 0 calc(-1 * var(--zen-space-3)) !important;
+  /* Equal gaps: URL text -> pill = pill -> toolbar's bottom edge. */
+  translate: 0 1px !important;
 }
 
 /* Little Zen: only the first (Visit / heuristic) row, no other suggestions.
