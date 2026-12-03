@@ -1429,6 +1429,11 @@ findbar .findbar-closebutton {
   top: calc(anchor(bottom, 42px) - var(--zen-space-2) - var(--zen-size-4)) !important;
   left: anchor(center, 50%) !important;
   height: var(--zen-size-4) !important;
+  /* As wide as the URL text, so on short URLs (kick.com) it doesn't run
+     under the icons on both sides; capped at Zen's own width. */
+  width: anchor-size(width) !important;
+  max-width: 220px !important;
+  min-width: 40px !important;
   z-index: 1000 !important;
 }
 /* The page area (#zen-tabbox-wrapper, z-index 0) is a stacking context
