@@ -440,7 +440,6 @@ tooltip {
 }
 
 panel,
-menupopup,
 panelview,
 panelmultiview,
 .panel-arrowcontent,
@@ -466,40 +465,6 @@ panelmultiview,
   clip-path: inset(0 round 16px) !important;
 }
 
-/* Context menus and dropdowns: the same macOS menu material as the
-   downloads / extensions panels (see the arrow panel rule below) instead of
-   solid black - real blur of what's behind, which CSS can't do since a menu
-   is a separate OS window. The OS draws the shape, so no clip-path here. */
-menupopup:not(#__a) {
-  appearance: auto !important;
-  -moz-default-appearance: menupopup !important;
-  background: transparent !important;
-  --panel-background-color: transparent !important;
-  --panel-border-color: transparent !important;
-  box-shadow: none !important;
-  border-radius: 10px !important;
-  clip-path: none !important;
-}
-menupopup:not(#__a)::part(content) {
-  background-color: transparent !important;
-  border: none !important;
-  border-radius: 10px !important;
-}
-
-/* Context menu items: more room between them, corners concentric with
-   the menu's 10px (the item sits ~4px in from the edge, so 10 - 4 = 6px),
-   and 1px larger text than panels. */
-menupopup menu,
-menupopup menuitem {
-  padding-block: 6px !important;
-  min-height: 30px !important;
-  border-radius: 6px !important;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-}
-
 .panel-viewstack,
 .panel-subview-body,
 .panel-header,
@@ -508,9 +473,7 @@ menupopup menuitem {
   border-radius: 16px !important;
 }
 
-toolbarbutton.subviewbutton:hover,
-menu[_moz-menuactive="true"],
-menuitem[_moz-menuactive="true"] {
+toolbarbutton.subviewbutton:hover {
   background-color: rgba(255, 255, 255, 0.12) !important;
   color: #ffffff !important;
 }
@@ -813,15 +776,6 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
     min-width: 4ch !important;
     max-width: 100% !important;
   }
-}
-
-/* Page context menu: TWP's "Translate to Russian" first, above "Back".
-   Extension menu items get ids prefixed with the extension's widget id
-   ({036a55b4-...} -> _036a55b4-..._), and the menu lays its items out as a
-   flex column, so order moves it without touching the DOM. */
-#contentAreaContextMenu
-  > menuitem[id^="_036a55b4-5e72-4d05-a06c-cba2dfcc134a_-menuitem-"] {
-  order: -1 !important;
 }
 
 /* URL bar results: Zen caps the list at 244px (5 rows). A 7-row cap still
