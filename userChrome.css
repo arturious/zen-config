@@ -1453,8 +1453,7 @@ findbar .findbar-closebutton {
 }
 :root:not([zen-little-window]):has(#tabbrowser-tabpanels #zen-loading-progress-bar)
   #urlbar:not([breakout-extend]):not([open]) .urlbar-input {
-  /* Equal gaps: URL text -> pill = pill -> toolbar's bottom edge. */
-  translate: 0 1px !important;
+  translate: 0 -5px !important;
 }
 
 /* Little Zen: only the first (Visit / heuristic) row, no other suggestions.
