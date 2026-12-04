@@ -532,7 +532,6 @@ panel description {
     opacity 0.2s ease-out,
     scale 0.2s ease-out,
     translate 0s linear 0.2s !important;
-  will-change: translate, opacity, scale !important;
   /* hoverable, so it stays while the pointer is on it */
   pointer-events: auto !important;
 }
@@ -1501,4 +1500,11 @@ findbar .findbar-closebutton {
     fill: var(--zen-little-window-container-color, currentColor) !important;
     > .toolbarbutton-icon { opacity: 1 !important; }
   }
+}
+
+/* Media mini-player: hide the animated music notes (they repaint while
+   any tab plays audio, costing CPU/GPU). Card and buttons stay. */
+.zen-media-notes,
+#zen-media-controls-toolbar #zen-media-focus-button::after {
+  display: none !important;
 }
