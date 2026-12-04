@@ -1408,6 +1408,8 @@ findbar .findbar-closebutton {
   transform: translate(-50%, 0) scale(1) !important;
   position: absolute !important;
   top: 6px !important;
+  /* Always small (fixed 40px), like the main window. */
+  width: 40px !important;
   z-index: 1000 !important;
 }
 /* Main window: like Little Zen - the pill sits centered just under the URL
