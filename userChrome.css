@@ -81,20 +81,36 @@ tooltip {
 }
 
 /* URL bar zoom animation: the page zooms in and dims behind the
-   floating search. No blur — it was applied to the whole page (including
-   video) and was expensive; dimming is brightness(10%). No
-   pointer-events: none here - Zen closes the floating search when the
-   page is clicked, and blocking clicks on it made closing take two clicks. */
+   floating search. No blur and no filter on the page — a filter would
+   break WebRender picture caching (Zen issue #6302). Dim with a dark
+   overlay (rgba(0,0,0,0.9), same look as the old 10% brightness) instead.
+   The overlay has pointer-events: none so a click still reaches the page
+   and closes the floating search. */
 /* :has() is on #tabbrowser-tabpanels, not #browser, so it only watches
    the page area (Glance's .zen-glance-background lives inside it). */
 #tabbrowser-tabpanels:not(:has(.zen-glance-background)) {
-  transition:
-    scale 0.15s cubic-bezier(0.175, 0.885, 0.3, 1.3), filter 0.15s ease-in-out !important;
+  position: relative !important;
+  transition: scale 0.15s cubic-bezier(0.175, 0.885, 0.3, 1.3) !important;
+}
+
+#tabbrowser-tabpanels:not(:has(.zen-glance-background))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.15s ease-in-out;
 }
 
 #browser:has(#urlbar[open][zen-floating-urlbar="true"]) #tabbrowser-tabpanels {
   scale: 1.1 !important;
-  filter: brightness(10%) !important;
+}
+
+#browser:has(#urlbar[open][zen-floating-urlbar="true"])
+  #tabbrowser-tabpanels:not(:has(.zen-glance-background))::before {
+  opacity: 1;
 }
 
 #urlbar[open][zen-floating-urlbar="true"],
@@ -1046,9 +1062,10 @@ toolbar .webextension-browser-action .toolbarbutton-badge {
   display: none !important;
 }
 
-/* Boosting icon */
+/* Boosting icon: hide the shiny SVG animation (Zen issue #15299:
+   it could invalidate the page at 60fps). The boost icon itself stays. */
 #zen-site-data-icon-button[boosting] .zen-site-data-boost-animation {
-  scale: 1.1 !important;
+  display: none !important;
 }
 
 /* Arc-style find-in-page bar (Cmd+F): a compact bar floating in the
@@ -1400,9 +1417,14 @@ findbar .findbar-closebutton {
 #urlbar .urlbarView *, #urlbar .urlbarView { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 
 /* Loading pill: show on every load, not only after 3 s (Zen keeps it at
-   scale(0) until long-load).
+   scale(0) until long-load). Pulse is finite (~30s) so a tab that never
+   finishes loading does not keep compositing forever. Look unchanged
+   while it runs; the pill itself is not removed.
    Little Zen: unchanged (Zen puts the pill inside the address bar there;
    placed under the URL by the Little Zen rule further up). */
+#zen-loading-progress-bar:not([long-load="true"]) {
+  animation-iteration-count: 30 !important;
+}
 :root[zen-little-window] #zen-loading-progress-bar {
   transform: translate(-50%, 0) scale(1) !important;
   position: absolute !important;

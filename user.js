@@ -107,6 +107,9 @@ user_pref("browser.sessionhistory.max_total_viewers", 4);
 
 /** NETWORK & CACHE (Betterfox "Fastfox") ***/
 user_pref("browser.cache.memory.capacity", 131072); // memory cache 128 MB
+// No on-disk HTTP cache (Betterfox Fastfox): fewer SSD writes. Pages
+// re-fetch more often after a restart.
+user_pref("browser.cache.disk.enable", false);
 user_pref("network.http.max-persistent-connections-per-server", 10);
 user_pref("network.http.pacing.requests.enabled", false); // don't hold back requests
 user_pref("network.dnsCacheExpiration", 3600); // keep DNS answers 1 hour
@@ -188,6 +191,11 @@ user_pref("general.smoothScroll", true);
 // override that. Trackpad/wheel/page/line scrolling stays smooth.
 user_pref("general.smoothScroll.other", false);
 user_pref("zen.view.experimental-rounded-view", false);
+// Same as macOS "Reduce Motion": Zen skips Glance/space/urlbar motion
+// (gReduceMotion). Pages also see prefers-reduced-motion.
+user_pref("ui.prefersReducedMotion", 1);
+// Compact mode: no slide of the page when the sidebar appears or hides.
+user_pref("zen.view.compact.animate-sidebar", false);
 
 // Remove the frame around web content (rounded clip breaks WebRender picture caching -> laggy scroll, extra power)
 user_pref("zen.theme.border-radius", 0);
