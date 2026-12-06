@@ -191,9 +191,6 @@ user_pref("general.smoothScroll", true);
 // override that. Trackpad/wheel/page/line scrolling stays smooth.
 user_pref("general.smoothScroll.other", false);
 user_pref("zen.view.experimental-rounded-view", false);
-// Same as macOS "Reduce Motion": Zen skips Glance/space/urlbar motion
-// (gReduceMotion). Pages also see prefers-reduced-motion.
-user_pref("ui.prefersReducedMotion", 1);
 // Compact mode: no slide of the page when the sidebar appears or hides.
 user_pref("zen.view.compact.animate-sidebar", false);
 
