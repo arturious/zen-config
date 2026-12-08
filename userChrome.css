@@ -793,6 +793,20 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
   }
 }
 
+/* No 2px jump when a discarded tab loads. While Firefox sets the address of
+   a tab being selected it marks the bar [usertyping], and Firefox hides
+   #page-action-buttons then (display: none). The box has no visible buttons
+   (zero width) but is still a flex item, so its gap (2px) is added once the
+   mark goes away at load, and the centered bar grows: the link icon and URL
+   move 1px left, the site-data icon 1px right. Keep it displayed in the
+   resting bar the whole time. */
+:root:not([zen-single-toolbar="true"], [zen-little-window])
+  #urlbar[usertyping]:not([breakout-extend], [open])
+  > .urlbar-input-container
+  > #page-action-buttons {
+  display: flex !important;
+}
+
 /* URL bar results: Zen caps the list at 244px (5 rows). A 7-row cap still
    scrolled past the 7th item. That scroll is animated: Zen's UrlbarView
    patch (shipped omni.ja) calls
