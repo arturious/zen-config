@@ -135,9 +135,8 @@ user_pref("webgl.force-enabled", true);
 user_pref("dom.webgpu.enabled", true);
 */
 /** LOOK ***/
-// Translucent window (desktop blurred behind Zen). Was off because it made
-// scrolling lag; back on now that the page clip-path mask is gone (see
-// userChrome.css) - set to false if the lag or heat returns.
+// Opaque window (no desktop blur behind Zen): less WindowServer compositing.
+// The window background is plain black via userChrome.css (#main-window).
 user_pref("zen.widget.macos.window-vibrancy", false);
 // Let the translucent window show through the sidebar/toolbars. Without it
 // Zen paints them fully opaque (alpha 1) even with vibrancy on; with it the

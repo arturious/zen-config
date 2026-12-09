@@ -1479,9 +1479,11 @@ findbar .findbar-closebutton {
   #zen-tabbox-wrapper {
   z-index: 2 !important;
 }
-/* No pill while the floating search is open. */
+/* No pill while the floating search is open. display: none (not
+   visibility: hidden) so its pulse stops ticking while it is hidden
+   (Firefox bug 1761752); it restarts when the search closes. */
 :root:not([zen-little-window]):has(#urlbar[open]) #zen-loading-progress-bar {
-  visibility: hidden !important;
+  display: none !important;
 }
 /* URL text lifts while loading (zen-little-window.css: translate 0
    -var(--zen-space-3), 0.2s). */
