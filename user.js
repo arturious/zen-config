@@ -95,6 +95,9 @@ user_pref("browser.download.open_pdf_attachments_inline", true);
 // well"); the old M1 problems with it (bugs 1733148, 1738926, 1774939) were
 // fixed in 2021-2022.
 user_pref("gfx.core-animation.specialize-video", true);
+// Avoid AV1 software/power spikes on YouTube/Twitch (zen-browser/desktop#12464):
+// falls back to VP9/H.264 on VideoToolbox.
+user_pref("media.av1.enabled", false);
 
 /** MEMORY ***/
 // Back/forward cache: keep at most 4 left pages in memory (default -1 = auto,
@@ -122,6 +125,8 @@ user_pref("network.ssl_tokens_cache_capacity", 10240); // faster repeat TLS hand
 // Everything on the GPU, even where Firefox would fall back to the CPU
 // (blocklisted driver, failed check). force-enabled skips those checks -
 // if a site renders black/garbled or Zen crashes, delete that line first.
+// Explicitly false so any stale true in prefs.js is cleared:
+user_pref("gfx.webrender.all", false);
 /*user_pref("gfx.webrender.all", true); // page drawing: WebRender on the GPU
 user_pref("gfx.webrender.software", false); // never the CPU WebRender fallback
 user_pref("gfx.webrender.compositor", true); // layers composited by macOS Core Animation
@@ -168,9 +173,9 @@ user_pref("full-screen-api.macos-native-full-screen", false);
 //   https://mozillagfx.wordpress.com/2019/10/22/dramatically-reduced-power-usage-in-firefox-70-on-macos-with-core-animation/
 user_pref("gfx.webrender.compositor", true);
 user_pref("gfx.webrender.compositor.force-enabled", false); // Firefox default
-// ProMotion back to 120 Hz like Firefox (0 = display rate; overrides the 60
-// left in prefs.js from about:config). Idle pages draw no frames, so 120 Hz
-// costs extra only while scrolling/animating. Set 60 to save battery.
+// Restore 120 Hz ProMotion for smooth scrolling (-1 = display vsync default;
+// clears any 60 left in prefs.js).
+user_pref("layout.frame_rate", -1);
 user_pref("widget.macos.sidebar-blend-mode.behind-window", false); // no blending with what is behind the window
 user_pref("widget.macos.titlebar-blend-mode.behind-window", false);
 
