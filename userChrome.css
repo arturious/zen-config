@@ -17,13 +17,6 @@ panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b) {
   opacity: 1 !important;
 }
 
-/* Transparent popup content */
-panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
-  background-color: transparent !important;
-  border: none !important;
-  animation: none !important;
-}
-
 /* Popup text font */
 panel toolbarbutton,
 panel label,
