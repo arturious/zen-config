@@ -3,40 +3,25 @@
   font-size: calc(1em - 1px) !important;
 }
 
-/* Popup corner radius */
-:root {
-  --popup-radius-offset: -2px;
-  --popup-corner-radius: calc(var(--zen-native-inner-radius) - var(--popup-radius-offset));
-}
-@media (-moz-mac-tahoe-theme) {
-  :root {
-    --popup-radius-offset: -4px;
-  }
-}
-:root[zen-no-padding="true"] {
-  --popup-radius-offset: 6px;
+/* Native menu popups */
+panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b) {
+  appearance: auto !important;
+  -moz-default-appearance: menupopup !important;
+  background: transparent !important;
+  --panel-background-color: transparent !important;
+  --panel-border-color: transparent !important;
+  --panel-box-shadow: none !important;
+  transition: none !important;
+  -moz-window-transform: none !important;
+  -moz-window-opacity: 1 !important;
+  opacity: 1 !important;
 }
 
-/* Popup panel style */
-panel:not(#feature-callout):not(#__a) {
-  appearance: none !important;
-  -moz-default-appearance: none !important;
+/* Transparent popup content */
+panel[type="arrow"]:not(#feature-callout):not(#__a):not(#__b)::part(content) {
   background-color: transparent !important;
-  --arrowpanel-background: var(--zen-main-browser-background-toolbar) !important;
-  --panel-background-color: var(--zen-main-browser-background-toolbar) !important;
-  --zen-panel-translucent-background: var(--zen-main-browser-background-toolbar) !important;
-  --panel-border-color: var(--zen-compact-mode-toolbar-outline-color) !important;
-  --panel-border-radius: var(--popup-corner-radius) !important;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important;
-  font-size: 12px !important;
-  font-weight: 400 !important;
-}
-
-/* Popup content surface */
-panel:not(#feature-callout):not(#__a)::part(content),
-panel:not(#feature-callout):not(#__a) panelview {
-  background: var(--zen-main-browser-background-toolbar) !important;
-  border-radius: var(--popup-corner-radius) !important;
+  border: none !important;
+  animation: none !important;
 }
 
 /* Popup text font */
