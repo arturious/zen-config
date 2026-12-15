@@ -264,6 +264,34 @@ browser {
   overflow-y: visible !important;
 }
 
+/* Popup style toasts */
+#zen-toast-container .zen-toast {
+  --zen-toast-max-height: 42px !important;
+  padding: 5px 5px 5px 8px !important;
+  gap: 8px !important;
+  background: rgba(30, 30, 32, 0.96) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+  border-radius: 11px !important;
+  color: #f1f1f1 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+#zen-toast-container .zen-toast button {
+  width: var(--size-item-xlarge) !important;
+  height: var(--size-item-large) !important;
+  min-height: var(--size-item-large) !important;
+  padding: 0 !important;
+  color: var(--zen-color-contrast-80) !important;
+}
+#zen-toast-container .zen-toast button .button-icon {
+  width: var(--zen-size-18) !important;
+  height: var(--zen-size-18) !important;
+  opacity: 1 !important;
+  fill: currentColor !important;
+}
+
 /* Hide remote icon */
 #remote-control-box {
   display: none !important;
