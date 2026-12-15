@@ -52,6 +52,11 @@ panel description {
   border-radius: 13.1px !important;
 }
 
+/* Native navbar spacing */
+#zen-appcontent-navbar-container {
+  --zen-element-separation: 8px !important;
+}
+
 /* Hide grain texture */
 .zen-browser-grain {
   display: none !important;
@@ -91,5 +96,168 @@ browser {
 /* Hide media notes */
 .zen-media-notes,
 #zen-media-controls-toolbar #zen-media-focus-button::after {
+  display: none !important;
+}
+
+/* Content view border */
+:root:not([inDOMFullscreen="true"]):not([popup-window]) #tabbrowser-tabbox {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Navigation icon thickness */
+:is(#back-button, #forward-button, #reload-button, #stop-button) > .toolbarbutton-icon {
+  filter: drop-shadow(0 0 0.2px currentColor) drop-shadow(0 0 0.2px currentColor) !important;
+}
+
+/* Copy link icon */
+#zen-copy-url-button {
+  position: relative !important;
+  overflow: clip !important;
+}
+#zen-copy-url-button:not([disabled]) > .urlbar-icon {
+  transform-origin: center !important;
+  transform: scale(1);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  filter: drop-shadow(0 0 0.2px currentColor) drop-shadow(0 0 0.2px currentColor) !important;
+}
+
+/* Copy checkmark overlay */
+#zen-copy-url-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  background-color: currentColor;
+  filter: drop-shadow(0 0 0.2px currentColor) drop-shadow(0 0 0.2px currentColor);
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.75'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M20%206%209%2017l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Sync checkmark toast */
+:root:has(
+  #zen-toast-container .zen-toast label[data-l10n-id="zen-copy-urls-confirmation"],
+  #zen-toast-container .zen-toast label[data-l10n-id="zen-copy-urls-as-markdown-confirmation"]
+) {
+  #zen-copy-url-button:not([disabled]) > .urlbar-icon {
+    opacity: 0 !important;
+    transform: scale(0.35);
+  }
+  #zen-copy-url-button::after {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Centered dynamic urlbar */
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #zen-appcontent-navbar-container {
+  position: relative !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar-container {
+  container-type: normal !important;
+  position: static !important;
+  min-width: 0 !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar:not([zen-floating-urlbar="true"]) {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  flex: none !important;
+  width: fit-content !important;
+  max-width: min(320px, calc(100% - 260px)) !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar:not([zen-floating-urlbar="true"]) > .urlbar-input-container {
+  gap: 0 !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar:not([zen-floating-urlbar="true"]) .urlbar-input-box {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  height: var(--urlbar-basic-component-size) !important;
+  margin-inline: 2px !important;
+  padding-inline: 8px !important;
+  border-radius: var(--urlbar-icon-border-radius) !important;
+  cursor: pointer !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar:not([zen-floating-urlbar="true"]) .urlbar-input-box:hover {
+  background-color: var(--urlbar-box-background-color-hover) !important;
+  color: var(--urlbar-box-text-color-hover) !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar:not([zen-floating-urlbar="true"]) .urlbar-input-box:hover:active {
+  background-color: var(--urlbar-box-background-color-active) !important;
+  color: var(--urlbar-box-text-color-active) !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar:not([zen-floating-urlbar="true"]) #urlbar-input {
+  flex: 0 1 auto !important;
+  field-sizing: content !important;
+  mask-image: none !important;
+  text-align: center !important;
+  text-overflow: ellipsis !important;
+  cursor: pointer !important;
+  min-width: 4ch !important;
+  max-width: 100% !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar[usertyping]:not([zen-floating-urlbar="true"]) > .urlbar-input-container > #page-action-buttons {
+  display: flex !important;
+}
+
+/* Smaller urlbar font */
+#urlbar:not(#__a) #urlbar-input {
+  font-size: calc(1em - 1px) !important;
+}
+#urlbar:not(#__a) .urlbarView-title,
+#urlbar:not(#__a) .urlbarView-title-separator::before {
+  font-size: 13px !important;
+}
+
+/* Remove urlbar background */
+#urlbar > .urlbar-background {
+  background-image: none !important;
+}
+#urlbar:not([zen-floating-urlbar="true"]) > .urlbar-background {
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+#urlbar-container:has(#urlbar[zen-floating-urlbar="true"]) {
+  background: transparent !important;
+}
+:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar-container:has(#urlbar[zen-floating-urlbar="true"], #urlbar .urlbar-input-box:active)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--urlbar-basic-component-size);
+  height: var(--urlbar-basic-component-size);
+  border-radius: var(--urlbar-icon-border-radius);
+  background: var(--urlbar-box-background-color-hover) url("chrome://browser/skin/zen-icons/arrow-down.svg") center / 14px no-repeat;
+  -moz-context-properties: fill, fill-opacity;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+/* Instant floating urlbar */
+#urlbar[zen-floating-urlbar="true"]:not([open]),
+#urlbar:not([open]):has(.urlbar-input-box:active) {
+  opacity: 0 !important;
+}
+#urlbar[zen-floating-urlbar="true"],
+#urlbar[zen-floating-urlbar="true"] > .urlbar-background {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Hide remote icon */
+#remote-control-box {
+  display: none !important;
+}
+
+/* Hide zoom button */
+#urlbar-zoom-button {
   display: none !important;
 }

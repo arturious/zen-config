@@ -37,4 +37,10 @@ user_pref("marionette.enabled", true);
 // Disable accessibility engine
 user_pref("accessibility.force_disabled", 1);
 
+// Trim www prefix
+user_pref("browser.urlbar.trimWww", true);
+
+// Always float urlbar
+user_pref("zen.urlbar.behavior", "float");
+
 
