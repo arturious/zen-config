@@ -99,6 +99,17 @@ browser {
   display: none !important;
 }
 
+/* Black loading background */
+#tabbrowser-tabpanels,
+#tabbrowser-tabpanels browser {
+  background-color: #000 !important;
+}
+
+/* Hide boost animation */
+#zen-site-data-icon-button[boosting] .zen-site-data-boost-animation {
+  display: none !important;
+}
+
 /* Navigation icon thickness */
 :is(#back-button, #forward-button, #reload-button, #stop-button) > .toolbarbutton-icon {
   filter: drop-shadow(0 0 0.2px currentColor) drop-shadow(0 0 0.2px currentColor) !important;
@@ -163,7 +174,7 @@ browser {
   margin: auto !important;
   flex: none !important;
   width: fit-content !important;
-  max-width: min(320px, calc(100% - 260px)) !important;
+  max-width: min(50%, calc(100% - 260px)) !important;
 }
 :root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar:not([zen-floating-urlbar="true"]) > .urlbar-input-container {
   gap: 0 !important;
@@ -205,6 +216,8 @@ browser {
 #urlbar:not(#__a) #urlbar-input {
   font-size: calc(1em - 1px) !important;
 }
+#urlbar[open][zen-floating-urlbar="true"] #urlbar-input,
+#urlbar[open][zen-floating-urlbar="true"] #identity-icon-box::after,
 #urlbar:not(#__a) .urlbarView-title,
 #urlbar:not(#__a) .urlbarView-title-separator::before {
   font-size: 13px !important;
@@ -222,15 +235,14 @@ browser {
 #urlbar-container:has(#urlbar[zen-floating-urlbar="true"]) {
   background: transparent !important;
 }
-:root:not([zen-single-toolbar="true"], [zen-little-window]) #urlbar-container:has(#urlbar[zen-floating-urlbar="true"], #urlbar .urlbar-input-box:active)::after {
+:root:not([zen-single-toolbar="true"], [zen-little-window-urlbar-only]) #urlbar-container:has(#urlbar[zen-floating-urlbar="true"], #urlbar .urlbar-input-box:active)::after {
   content: "";
   position: absolute;
   inset: 0;
   margin: auto;
   width: var(--urlbar-basic-component-size);
   height: var(--urlbar-basic-component-size);
-  border-radius: var(--urlbar-icon-border-radius);
-  background: var(--urlbar-box-background-color-hover) url("chrome://browser/skin/zen-icons/arrow-down.svg") center / 14px no-repeat;
+  background: url("chrome://browser/skin/zen-icons/arrow-down.svg") center / 14px no-repeat;
   -moz-context-properties: fill, fill-opacity;
   fill: currentColor;
   pointer-events: none;
@@ -264,6 +276,36 @@ browser {
   overflow-y: visible !important;
 }
 
+/* New tab indicator */
+#urlbar[zen-newtab="true"] #identity-icon {
+  list-style-image: url("chrome://browser/skin/zen-icons/new-tab-image.svg") !important;
+  filter: opacity(0.5) !important;
+}
+#urlbar[zen-newtab="true"][open] #identity-icon-box::after {
+  content: "New Tab" !important;
+  filter: opacity(0.5) !important;
+  padding-left: 12px !important;
+}
+#urlbar[zen-newtab="true"] #identity-icon-label {
+  display: none !important;
+}
+
+/* Wider extension badges */
+.unified-extensions-item .toolbarbutton-badge {
+  --toolbarbutton-badge-max-width: 32px !important;
+  max-width: 32px !important;
+  text-overflow: clip !important;
+}
+toolbar .webextension-browser-action .toolbarbutton-badge {
+  --toolbarbutton-badge-font-size: 12px !important;
+  font-size: 12px !important;
+  min-width: 15px !important;
+  --toolbarbutton-badge-max-width: 40px !important;
+  max-width: 40px !important;
+  padding-inline: 3px !important;
+  text-overflow: clip !important;
+}
+
 /* Popup style toasts */
 #zen-toast-container .zen-toast {
   --zen-toast-max-height: 42px !important;
@@ -290,6 +332,72 @@ browser {
   height: var(--zen-size-18) !important;
   opacity: 1 !important;
   fill: currentColor !important;
+}
+
+/* Fullscreen warning banner */
+#fullscreen-warning {
+  background: rgba(30, 30, 32, 0.96) !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+  border-radius: 11px !important;
+  color: #f1f1f1 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  min-height: 42px !important;
+  padding: 5px 5px 5px 5px !important;
+  gap: 0 !important;
+  opacity: 0 !important;
+  scale: 0.5 !important;
+  transform-origin: top center !important;
+  transition: opacity 0.2s ease-out, scale 0.2s ease-out, translate 0s linear 0.2s !important;
+  pointer-events: auto !important;
+}
+#fullscreen-warning:is([onscreen], [ontop]) {
+  opacity: 1 !important;
+  scale: 1 !important;
+  transition: translate 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1), opacity 0.2s ease-out, scale 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1) !important;
+}
+#fullscreen-warning[onscreen],
+#fullscreen-warning:not([ontop]):hover {
+  translate: 0 16px !important;
+}
+#fullscreen-warning:hover {
+  opacity: 1 !important;
+  scale: 1 !important;
+}
+#fullscreen-warning .pointerlockfswarning-domain-text,
+#fullscreen-warning .pointerlockfswarning-generic-text {
+  margin: 0 10px !important;
+}
+#fullscreen-warning .pointerlockfswarning-domain {
+  font-weight: 600 !important;
+}
+#fullscreen-warning::before {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 6px !important;
+  background-color: rgb(28, 28, 28) !important;
+  border: 0.5px solid var(--zen-site-data-header-button-border-color) !important;
+  box-shadow: var(--zen-site-data-header-button-shadow) !important;
+  background-size: 14px !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+#fullscreen-warning #fullscreen-exit-button {
+  appearance: none !important;
+  background: linear-gradient(to bottom, rgb(34, 34, 34), rgb(21, 21, 21)) !important;
+  color: #f1f1f1 !important;
+  border: 0.5px solid var(--zen-site-data-header-button-border-color) !important;
+  box-shadow: var(--zen-site-data-header-button-shadow) !important;
+  border-radius: 6px !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  font: inherit !important;
+}
+#fullscreen-warning #fullscreen-exit-button:hover {
+  background: linear-gradient(to bottom, rgb(44, 44, 44), rgb(30, 30, 30)) !important;
 }
 
 /* Findbar container positioning */
@@ -464,6 +572,106 @@ findbar .findbar-closebutton > .toolbarbutton-icon {
 findbar .findbar-closebutton {
   order: 99 !important;
   margin-inline-start: 2px !important;
+}
+
+/* Little Zen urlbar */
+:root[zen-little-window]:not([zen-little-window-urlbar-only]) #zen-appcontent-navbar-container {
+  position: relative !important;
+}
+:root[zen-little-window]:not([zen-little-window-urlbar-only]) #urlbar-container {
+  container-type: normal !important;
+  position: static !important;
+  min-width: 0 !important;
+}
+:root[zen-little-window]:not([zen-little-window-urlbar-only]) #urlbar:not([zen-floating-urlbar="true"]) {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  flex: none !important;
+  width: fit-content !important;
+  max-width: min(50%, calc(100% - 260px)) !important;
+}
+:root[zen-little-window]:not([zen-little-window-urlbar-only]) #urlbar:not([zen-floating-urlbar="true"]) .urlbar-input-box {
+  position: relative !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  margin-inline: 2px !important;
+}
+:root[zen-little-window]:not([zen-little-window-urlbar-only]) #urlbar:not([zen-floating-urlbar="true"]) .urlbar-input {
+  position: static !important;
+  inset: auto !important;
+  flex: 0 1 auto !important;
+  padding-inline: 0 !important;
+  mask-image: none !important;
+  field-sizing: content !important;
+  text-align: center !important;
+  min-width: 4ch !important;
+  max-width: 100% !important;
+}
+:root[zen-little-window-urlbar-only] #urlbar[open][zen-floating-urlbar="true"] {
+  top: 0 !important;
+  translate: -50% 0% !important;
+  --urlbar-container-height: 62px !important;
+}
+:root[zen-little-window-urlbar-only] #urlbar[open][zen-floating-urlbar="true"],
+:root[zen-little-window-urlbar-only] #urlbar[open][zen-floating-urlbar="true"] .urlbar-background {
+  border-radius: 0 !important;
+  outline: none !important;
+}
+:root[zen-little-window] #urlbar[open][zen-floating-urlbar="true"] .urlbar-input-box {
+  position: relative !important;
+}
+:root[zen-little-window] #urlbar[open][zen-floating-urlbar="true"] .urlbar-input {
+  position: static !important;
+  inset: auto !important;
+  translate: none !important;
+}
+:root[zen-little-window] #urlbar[open] #zen-little-window-urlbar-close {
+  display: none !important;
+}
+
+/* Little Zen results */
+:root[zen-little-window] #urlbar > .urlbarView:not(:has(.urlbarView-row[selected])),
+:root[zen-little-window] #urlbar .urlbarView-row:not(:first-child),
+:root[zen-little-window] #urlbar .urlbarView-row:not([selected]),
+:root[zen-little-window] #urlbar .urlbarView-row::before,
+:root[zen-little-window] #urlbar .urlbarView-group-aria-label,
+:root[zen-little-window] #urlbar .urlbarView-row-inner + .urlbarView-row-buttons,
+:root[zen-little-window] #urlbar .urlbarView-results ~ *,
+:root[zen-little-window] #urlbar .urlbarView .search-one-offs {
+  display: none !important;
+}
+
+/* Little Zen button */
+:root[zen-little-window] #zen-little-window-open-in-space {
+  background: #000 !important;
+  border-color: color-mix(in srgb, currentColor 20%, transparent) !important;
+  font-weight: var(--zen-font-weight-medium) !important;
+
+  > :last-child { border-inline-start-color: color-mix(in srgb, currentColor 20%, transparent) !important; }
+  #zen-little-window-open-label > b { font-weight: inherit !important; }
+  #zen-little-window-open-label { font-size: calc(1em + 1px) !important; }
+  #zen-little-window-open-label,
+  #zen-little-window-open-label > b { color: light-dark(rgba(0, 0, 0, .55), rgba(255, 255, 255, .55)) !important; }
+  #zen-little-window-open-button:hover,
+  #zen-little-window-spaces-button:hover,
+  #zen-little-window-spaces-button[open] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent) !important;
+    border-radius: var(--zen-border-radius-10) !important;
+  }
+  #zen-little-window-open-button:hover { border-start-end-radius: 0 !important; border-end-end-radius: 0 !important; }
+  #zen-little-window-spaces-button:is(:hover, [open]) { border-start-start-radius: 0 !important; border-end-start-radius: 0 !important; border-inline-start-color: transparent !important; }
+  #zen-little-window-open-shortcut {
+    font-size: calc(1em + 1px) !important;
+    font-weight: inherit !important;
+    color: light-dark(rgba(0, 0, 0, .55), rgba(255, 255, 255, .55)) !important;
+    opacity: 1 !important;
+    background: color-mix(in srgb, var(--zen-little-window-container-background) 90%, currentColor) !important;
+  }
+  #zen-little-window-spaces-button {
+    fill: var(--zen-little-window-container-color, currentColor) !important;
+    > .toolbarbutton-icon { opacity: 1 !important; }
+  }
 }
 
 /* Hide remote icon */
