@@ -7,6 +7,9 @@ user_pref("widget.macos.native-popovers", false);
 // Disable acrylic sidebar
 user_pref("zen.theme.acrylic-sidebar", false);
 
+// Disable acrylic urlbar
+user_pref("zen.theme.acrylic-urlbar", false);
+
 // Disable sidebar blending
 user_pref("widget.macos.sidebar-blend-mode.behind-window", false);
 

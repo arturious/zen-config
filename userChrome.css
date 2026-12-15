@@ -99,11 +99,6 @@ browser {
   display: none !important;
 }
 
-/* Content view border */
-:root:not([inDOMFullscreen="true"]):not([popup-window]) #tabbrowser-tabbox {
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-}
-
 /* Navigation icon thickness */
 :is(#back-button, #forward-button, #reload-button, #stop-button) > .toolbarbutton-icon {
   filter: drop-shadow(0 0 0.2px currentColor) drop-shadow(0 0 0.2px currentColor) !important;
@@ -250,6 +245,23 @@ browser {
 #urlbar[zen-floating-urlbar="true"] > .urlbar-background {
   animation: none !important;
   transition: none !important;
+}
+
+/* Black floating urlbar */
+#urlbar[zen-floating-urlbar="true"] > .urlbar-background {
+  --zen-urlbar-background-base: #000 !important;
+  --zen-urlbar-background-transparent: #000 !important;
+}
+
+/* Center floating urlbar */
+#urlbar[open][zen-floating-urlbar="true"] {
+  top: max(24px, calc(50vh - 280px)) !important;
+  left: 50% !important;
+  translate: -50% 0% !important;
+}
+#urlbar[open][zen-floating-urlbar="true"] #urlbar-results {
+  max-height: none !important;
+  overflow-y: visible !important;
 }
 
 /* Hide remote icon */
