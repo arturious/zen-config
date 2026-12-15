@@ -49,4 +49,15 @@ user_pref("zen.urlbar.behavior", "float");
 // Custom zoom steps
 user_pref("toolkit.zoomManager.zoomValues", ".2,.3,.4,.5,.6,.7,.8,.85,.9,.95,1,1.05,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.2,2.4,2.6,2.8,3,4,5");
 
+// Highlight all matches
+user_pref("findbar.highlightAll", true);
+
+// Yellow match highlight
+user_pref("ui.textHighlightBackground", "#FFFF00");
+user_pref("ui.textHighlightForeground", "#000000");
+
+// Orange active match
+user_pref("ui.textSelectAttentionBackground", "#FF9632");
+user_pref("ui.textSelectAttentionForeground", "#000000");
+
 
