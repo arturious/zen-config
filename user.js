@@ -34,9 +34,6 @@ user_pref("gfx.core-animation.specialize-video", true);
 // Disable backdrop blur
 user_pref("layout.css.backdrop-filter.enabled", false);
 
-// Enable remote control
-user_pref("marionette.enabled", true);
-
 // Disable accessibility engine
 user_pref("accessibility.force_disabled", 1);
 
