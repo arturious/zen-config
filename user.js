@@ -58,4 +58,8 @@ user_pref("ui.textHighlightForeground", "#000000");
 user_pref("ui.textSelectAttentionBackground", "#FF9632");
 user_pref("ui.textSelectAttentionForeground", "#000000");
 
+// Disable page translations
+user_pref("browser.translations.enable", false);
 
+// Disable WebRender layer compositor on macOS
+user_pref("gfx.webrender.layer-compositor", false);
