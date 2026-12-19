@@ -45,6 +45,14 @@ panel description {
   --zen-main-browser-background-toolbar-old: #000 !important;
 }
 
+/* Disable background layer hint */
+#zen-browser-background::before,
+#zen-browser-background::after,
+.zen-toolbar-background::before,
+.zen-toolbar-background::after {
+  will-change: auto !important;
+}
+
 /* Rounded compact sidebar */
 #navigator-toolbox .zen-toolbar-background,
 #navigator-toolbox .zen-toolbar-background::before,
