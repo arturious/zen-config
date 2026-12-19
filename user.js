@@ -63,3 +63,69 @@ user_pref("browser.translations.enable", false);
 
 // Disable WebRender layer compositor on macOS
 user_pref("gfx.webrender.layer-compositor", false);
+
+// Disable corner shape
+user_pref("layout.css.corner-shape.enabled", false);
+
+// Disable content drag
+user_pref("zen.view.drag-window-from-content", false);
+
+// Disable swipe override
+user_pref("zen.widget.macos.override-system-swipe-gestures", false);
+
+// Disable favicon glow
+user_pref("zen.theme.essentials-favicon-bg", false);
+
+// Disable window material
+user_pref("zen.widget.macos.window-material", 0);
+
+// Prefer reduced transparency
+user_pref("ui.prefersReducedTransparency", 1);
+
+// Batch texture uploads
+user_pref("gfx.webrender.batched-texture-uploads", true);
+
+// Precache WebRender shaders
+user_pref("gfx.webrender.precache-shaders", true);
+
+// Enable scissored clears
+user_pref("gfx.webrender.scissored-cache-clears.enabled", true);
+
+// Suspend background video
+user_pref("media.suspend-background-video.delay-ms", 2000);
+
+// Disable window transforms
+user_pref("widget.macos.window-transforms.disabled", true);
+
+// GPU SVG filters
+user_pref("gfx.webrender.svg-filter-effects", true);
+
+// GPU SVG images
+user_pref("gfx.webrender.svg-images", true);
+
+// Optimize WebRender shaders
+user_pref("gfx.webrender.use-optimized-shaders", true);
+
+// Core Animation pool
+user_pref("gfx.webrender.compositor.surface-pool-size", 8);
+
+// Async canvas present
+user_pref("gfx.canvas.accelerated.async-present", true);
+
+// GPU canvas strokes
+user_pref("gfx.canvas.accelerated.aa-stroke.enabled", true);
+
+// Force GPU canvas
+user_pref("gfx.canvas.accelerated.force-enabled", true);
+
+// GPU WebRender paths
+user_pref("gfx.webrender.paths", true);
+
+// GPU SVG shapes
+user_pref("gfx.webrender.svg-shapes", true);
+
+// GPU SVG text
+user_pref("gfx.webrender.svg-text", true);
+
+// Enable WebGPU support
+user_pref("dom.webgpu.enabled", true);
